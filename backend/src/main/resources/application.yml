@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: Smart Resume Analyzer
+  datasource:
+    url: jdbc:mysql://localhost:3306/resume_analyzer
+    username: root
+    password: Play213!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+    show-sql: false
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+jwt:
+  secret: your_super_secret_key_here_make_it_long_and_strong_for_production
+  expiration: 86400000 # 24 hours in milliseconds
+
+app:
+  name: Smart Resume Analyzer
+  version: 1.0.0
+  description: Intelligent resume analysis and ATS optimization
